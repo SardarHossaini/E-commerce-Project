@@ -1,26 +1,26 @@
 import React from "react";
-import Dcard from "../components/discount/Dcard";
+import Home from "../components/MainPage/Home";
+import FlashDeals from "../components/flashDeals/FlashDeals";
+import TopCate from "../components/top/TopCate";
+import NewArrivals from "../components/newarrivals/NewArrivals";
+import Discount from "../components/discount/Discount";
+import Shop from "../components/shops/Shop";
+import Annocument from "../components/annocument/Annocument";
+import Wrapper from "../components/wrapper/Wrapper";
 
-const Discount = () => {
+const Pages = ({ productItems, addToCart, CartItem, shopItems }) => {
   return (
     <>
-      <section className="Discount background NewArrivals">
-        <div className="container">
-          <div className="heading d_flex">
-            <div className="heading-left row  f_flex">
-              <img src="https://img.icons8.com/windows/32/fa314a/gift.png" />
-              <h2>Big Discounts</h2>
-            </div>
-            <div className="heading-right row ">
-              <span>View all</span>
-              <i className="fa-solid fa-caret-right"></i>
-            </div>
-          </div>
-          <Dcard />
-        </div>
-      </section>
+      <Home CartItem={CartItem} />
+      <FlashDeals productItems={productItems} addToCart={addToCart} />
+      <TopCate />
+      <NewArrivals />
+      <Discount />
+      <Shop shopItems={shopItems} addToCart={addToCart} />
+      <Annocument />
+      <Wrapper />
     </>
   );
 };
 
-export default Discount;
+export default Pages;
