@@ -1,12 +1,15 @@
 import React from "react";
+import "./Header.css";
 import Head from "./Head";
-import './Header.css';
+import Search from "./Search";
+import Navbar from "./Navbar";
 
-const Header = () => {
+const Header = ({ CartItem }) => {
   return (
     <>
-      <h1>Hello</h1>
       <Head />
+      <Search CartItem={CartItem} />
+      <Navbar />
     </>
   );
 };
