@@ -9,7 +9,6 @@ import Header from "./common/header/Header";
 // import Sdata from "./components/shops/Sdata"
 
 function App() {
-
   //Step 1 :
   const { productItems } = Data;
   const { shopItems } = Sdata;

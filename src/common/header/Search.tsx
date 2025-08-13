@@ -2,17 +2,11 @@ import React from "react";
 import logo from "../../components/assets/images/logo.svg";
 import { Link } from "react-router-dom";
 
-interface SearchProps {
-  CartItem: unknown[]; // Replace 'any' with the actual type if known
-}
-
-const Search: React.FC<SearchProps> = ({ CartItem }) => {
+const Search = ({ CartItem }) => {
   // fixed Header
   window.addEventListener("scroll", function () {
     const search = document.querySelector(".search");
-    if (search) {
-      search.classList.toggle("active", window.scrollY > 100);
-    }
+    search.classList.toggle("active", window.scrollY > 100);
   });
 
   return (
