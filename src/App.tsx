@@ -12,7 +12,7 @@ export interface Product {
   id: number;
   name: string;
   price: number | string;
-  discount?: string;
+  discount?: number; // Changed type from string to number
   cover?: string;
   qty?: number;
 }

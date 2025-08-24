@@ -8,10 +8,24 @@ import Shop from "../components/shops/Shop";
 import Annocument from "../components/annocument/Annocument";
 import Wrapper from "../components/wrapper/Wrapper";
 
-const Pages = ({ productItems, addToCart, CartItem, shopItems }) => {
+import type { Product } from "../App"; // Assuming Product interface is defined in App.tsx
+// Assuming Product interface is defined in App.tsx
+
+interface PagesProps {
+  productItems: Product[];
+  addToCart: (product: Product) => void;
+  CartItem: Product[];
+  shopItems: Product[]; // Assuming shopItems also conform to Product type
+}
+
+const Pages: React.FC<PagesProps> = ({
+  productItems,
+  addToCart,
+  shopItems,
+}) => {
   return (
     <>
-      <Home CartItem={CartItem} />
+      <Home />
       <FlashDeals productItems={productItems} addToCart={addToCart} />
       <TopCate />
       <NewArrivals />
@@ -22,5 +36,4 @@ const Pages = ({ productItems, addToCart, CartItem, shopItems }) => {
     </>
   );
 };
-
 export default Pages;
