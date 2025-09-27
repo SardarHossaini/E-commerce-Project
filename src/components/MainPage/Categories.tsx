@@ -29,7 +29,7 @@ const Categories = () => {
 
   if (loading) {
     return (
-      <div className="flex overflow-x-auto py-4 gap-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div className="flex overflow-x-auto py-4 gap-3">
         {[...Array(8)].map((_, index) => (
           <div
             key={index}
@@ -44,7 +44,7 @@ const Categories = () => {
     return (
       <div className="text-center py-4 text-red-600 bg-red-50 rounded-lg">
         <i className="fa fa-exclamation-triangle mr-2"></i>
-        Error: {error}
+        Error to upload categories
       </div>
     );
   }
@@ -58,9 +58,9 @@ const Categories = () => {
   };
 
   return (
-    <div className="w-full">
-      {/* Categories Scroll Container - Completely hidden scrollbar */}
-      <div className="flex overflow-x-auto py-4 gap-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="w-full px-4">
+      {/* Categories Scroll Container */}
+      <div className="flex overflow-x-auto py-4 gap-3">
         {categories.map((cat, index) => (
           <div
             key={index}

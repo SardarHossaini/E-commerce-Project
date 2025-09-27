@@ -1,14 +1,14 @@
 import Categories from "./Categories";
-import "./Home.css";
-import SliderHome from "./Slider";
+
+import SlideCard from "./SliderCard";
 
 const Home = () => {
   return (
     <>
       <section className="home">
         <div className="">
+          <SlideCard />
           <Categories />
-          <SliderHome />
         </div>
       </section>
     </>
