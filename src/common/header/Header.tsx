@@ -1,10 +1,13 @@
-import React from "react";
 import "./Header.css";
 import Head from "./Head";
 import Search from "./Search";
 import Navbar from "./Navbar";
 
-const Header = ({ CartItem }) => {
+interface HeaderProps {
+  CartItem: any; // Replace 'any' with the actual type if known
+}
+
+const Header: React.FC<HeaderProps> = ({ CartItem }) => {
   return (
     <>
       <Head />
