@@ -2,7 +2,12 @@ import React from "react"
 import FlashCard from "./FlashCard"
 import "./style.css"
 
-const FlashDeals = ({ productItems, addToCart }) => {
+interface FlashDealsProps {
+  productItems: any[]; // Replace 'any[]' with the correct type if available
+  addToCart: (item: any) => void; // Replace 'any' with the correct item type if available
+}
+
+const FlashDeals: React.FC<FlashDealsProps> = ({ productItems, addToCart }) => {
   return (
     <>
       <section className='flash'>

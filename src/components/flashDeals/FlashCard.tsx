@@ -31,9 +31,10 @@ const SamplePrevArrow: React.FC<ArrowProps> = (props) => {
 interface ProductItem {
   id: number;
   discount: number;
-  cover: string;
-  name: string;
+  images: string[];
+  title: string;
   price: number;
+  description: string;
 }
 const FlashCard = ({
   productItems,
@@ -65,14 +66,14 @@ const FlashCard = ({
               <div className="product mtop">
                 <div className="img">
                   <span className="discount">{productItems.discount}% Off</span>
-                  <img src={productItems.cover} alt="" />
+                  <img src={productItems.images[0]} alt="" />
                   <div className="product-like">
                     <label>{count}</label> <br />
                     <i className="fa-regular fa-heart" onClick={increment}></i>
                   </div>
                 </div>
                 <div className="product-details">
-                  <h3>{productItems.name}</h3>
+                  <h3>{productItems.title}</h3>
                   <div className="rate">
                     <i className="fa fa-star"></i>
                     <i className="fa fa-star"></i>

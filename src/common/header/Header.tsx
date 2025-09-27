@@ -1,13 +1,14 @@
 import "./Header.css";
+import { useContext } from "react";
+import { AppContext } from "../../context/AppContext";
 import Head from "./Head";
 import Search from "./Search";
 import Navbar from "./Navbar";
 
-interface HeaderProps {
-  CartItem: any; // Replace 'any' with the actual type if known
-}
-
-const Header: React.FC<HeaderProps> = ({ CartItem }) => {
+const Header: React.FC = () => {
+  const context = useContext(AppContext);
+  if (!context) throw new Error("AppContext not found");
+  const { CartItem } = context;
   return (
     <>
       <Head />

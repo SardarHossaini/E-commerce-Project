@@ -1,4 +1,6 @@
 import React from "react";
+import { useContext } from "react";
+import { AppContext } from "../context/AppContext";
 import Home from "../components/MainPage/Home";
 import FlashDeals from "../components/flashDeals/FlashDeals";
 import TopCate from "../components/top/TopCate";
@@ -11,18 +13,10 @@ import Wrapper from "../components/wrapper/Wrapper";
 import type { Product } from "../App"; // Assuming Product interface is defined in App.tsx
 // Assuming Product interface is defined in App.tsx
 
-interface PagesProps {
-  productItems: Product[];
-  addToCart: (product: Product) => void;
-  CartItem: Product[];
-  shopItems: Product[]; // Assuming shopItems also conform to Product type
-}
-
-const Pages: React.FC<PagesProps> = ({
-  productItems,
-  addToCart,
-  shopItems,
-}) => {
+const Pages: React.FC = () => {
+  const context = useContext(AppContext);
+  if (!context) throw new Error("AppContext not found");
+  const { productItems, addToCart, shopItems } = context;
   return (
     <>
       <Home />
