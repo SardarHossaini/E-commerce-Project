@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { AppContext } from "../../context/AppContext";
 
 interface ArrowProps {
   onClick?: React.MouseEventHandler<HTMLDivElement>;
@@ -28,21 +29,7 @@ const SamplePrevArrow: React.FC<ArrowProps> = (props) => {
   );
 };
 
-interface ProductItem {
-  id: number;
-  discount: number;
-  images: string[];
-  title: string;
-  price: number;
-  description: string;
-}
-const FlashCard = ({
-  productItems,
-  addToCart,
-}: {
-  productItems: ProductItem[];
-  addToCart: (item: ProductItem) => void;
-}) => {
+const FlashCard = () => {
   const [count, setCount] = useState(0);
   const increment = () => {
     setCount(count + 1);
@@ -56,7 +43,9 @@ const FlashCard = ({
     nextArrow: <SampleNextArrow />,
     prevArrow: <SamplePrevArrow />,
   };
-
+  const context = useContext(AppContext);
+  if (!context) throw new Error("AppContext not found");
+  const { productItems, addToCart } = context;
   return (
     <>
       <Slider {...settings}>
@@ -65,8 +54,17 @@ const FlashCard = ({
             <div className="box">
               <div className="product mtop">
                 <div className="img">
-                  <span className="discount">{productItems.discount}% Off</span>
-                  <img src={productItems.images[0]} alt="" />
+                  <span className="discount">
+                    {productItems.discountPercentage}% Off
+                  </span>
+                  <img
+                    src={
+                      productItems.images && productItems.images.length > 0
+                        ? productItems.images[0]
+                        : ""
+                    }
+                    alt=""
+                  />
                   <div className="product-like">
                     <label>{count}</label> <br />
                     <i className="fa-regular fa-heart" onClick={increment}></i>

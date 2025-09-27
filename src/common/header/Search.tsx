@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import logo from "../../components/assets/images/logo.svg";
 import { Link } from "react-router-dom";
+import { AppContext } from "../../context/AppContext";
 
-interface SearchProps {
-  CartItem: any;
-}
-
-const Search: React.FC<SearchProps> = ({ CartItem }) => {
+const Search = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const context = useContext(AppContext);
+  if (!context) throw new Error("AppContext not found");
+  const { CartItem } = context;
 
   // Fixed Header with React state
   useEffect(() => {
