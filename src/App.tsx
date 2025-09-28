@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { AppContext } from "./context/AppContext";
 import "./App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
